@@ -1,0 +1,14 @@
+[
+  {
+    "time": "2041-08-01T00:00:00.000",
+    "event": "example events will appear here",
+    "actor": "Weller",
+    "public_at_the_time": 0
+  },
+  {
+    "time": "2041-10-06T23:40:00.000",
+    "event": "Python data will populate",
+    "actor": "Weller",
+    "public_at_the_time": 1
+  }
+]
