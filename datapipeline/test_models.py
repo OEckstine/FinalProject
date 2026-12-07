@@ -21,3 +21,17 @@ print(tlog[-1])
 print(res.assign(score=scores).sort_values("score", ascending=False)
       [["age", "press_trust", "online_hours", "score"]].head(10))
 
+import numpy as np
+from pipeline import world
+
+rng = np.random.default_rng(1103)
+res = world.make_residents(rng)
+follows, influencers = world.make_follows(res, rng)
+
+print(len(follows))                                    
+print(follows.follower_id.value_counts().mean())      
+print(res.iloc[influencers][["online_hours"]].mean())  
+
+lean = res.set_index("resident_id").political_lean
+gap = (follows.follower_id.map(lean) - follows.followed_id.map(lean)).abs().mean()
+print("average lean gap between follower and followed:", round(gap, 2))
