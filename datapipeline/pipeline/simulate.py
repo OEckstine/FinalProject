@@ -9,7 +9,6 @@ INFL_SEE_PROB = 0.55
 
 
 def activity(h):
-    """People are mostly asleep between 01:00 and 07:00."""
     clock = (C.T0.hour + C.T0.minute / 60 + h) % 24
     return 0.2 if 1 <= clock < 7 else 1.0
 

@@ -35,3 +35,12 @@ print(res.iloc[influencers][["online_hours"]].mean())
 lean = res.set_index("resident_id").political_lean
 gap = (follows.follower_id.map(lean) - follows.followed_id.map(lean)).abs().mean()
 print("average lean gap between follower and followed:", round(gap, 2))
+
+accounts = world.make_accounts(res, follows, influencers, rng)
+
+from pipeline import simulate
+sim, cast = simulate.run(res, follows, accounts, model, scores, rng)
+
+print(len(sim["exposures"]))                 
+print(sim["exposures"].source.value_counts())
+print(sim["reach_by_hour"].iloc[[0, 8, 19, 48, 215]])
