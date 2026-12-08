@@ -1,14 +1,1 @@
-[
-  {
-    "time": "2041-08-01T00:00:00.000",
-    "event": "example events will appear here",
-    "actor": "Weller",
-    "public_at_the_time": 0
-  },
-  {
-    "time": "2041-10-06T23:40:00.000",
-    "event": "Python data will populate",
-    "actor": "Weller",
-    "public_at_the_time": 1
-  }
-]
+[{"time":"2041-08-01T00:00:00.000","event":"Collects source material: a 2019 panel talk (face), a 2040 podcast (voice), campaign B-roll","actor":"Weller","public_at_the_time":0},{"time":"2041-10-02T22:10:00.000","event":"Rents GPU time through Harrow Labs and generates the video","actor":"Weller","public_at_the_time":0},{"time":"2041-10-03T09:14:00.000","event":"Runs the file through an old phone to add 2019-style compression","actor":"Weller","public_at_the_time":0},{"time":"2041-10-06T21:15:00.000","event":"Creates 12 accounts on one batch of prepaid SIMs","actor":"Weller","public_at_the_time":0},{"time":"2041-10-06T23:40:00.000","event":"First post by @bk_receipts. 11 accounts repost within 3 minutes","actor":"Weller","public_at_the_time":1},{"time":"2041-10-07T02:12:00.000","event":"Uploader edits the file's recorded date to 14 Mar 2019","actor":"@bk_receipts","public_at_the_time":0},{"time":"2041-10-07T07:00:00.000","event":"DMs 26 influencers. 9 post reaction videos","actor":"Weller","public_at_the_time":1},{"time":"2041-10-07T18:30:00.000","event":"NYC Wire publishes \"Video appears to show Marsh...\" citing social media","actor":"Press","public_at_the_time":1},{"time":"2041-10-08T11:00:00.000","event":"Marsh: \"That isn't me. I have never been to that bar.\"","actor":"Marsh","public_at_the_time":1},{"time":"2041-10-09T09:00:00.000","event":"Platform labels the video \"unverified.\" Shares go up","actor":"Platform","public_at_the_time":1},{"time":"2041-10-11T12:00:00.000","event":"Two major donors pull out","actor":"Donors","public_at_the_time":1},{"time":"2041-10-15T16:00:00.000","event":"Party withdraws its endorsement. Marsh suspends his campaign","actor":"Party, Marsh","public_at_the_time":1}]

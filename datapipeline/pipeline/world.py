@@ -97,5 +97,11 @@ def make_accounts(res: pd.DataFrame, follows: pd.DataFrame, influencers: np.ndar
                          is_influencer=0, is_fake=1, follower_count=0, sim_batch=C.FAKE_SIM_BATCH))
     return pd.DataFrame(rows)
 
+def build(rng: np.random.Generator):
+    res = make_residents(rng)
+    follows, influencers = make_follows(res, rng)
+    accounts = make_accounts(res, follows, influencers, rng)
+    return res, follows, accounts
+
 
 

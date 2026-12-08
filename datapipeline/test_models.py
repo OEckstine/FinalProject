@@ -44,3 +44,20 @@ sim, cast = simulate.run(res, follows, accounts, model, scores, rng)
 print(len(sim["exposures"]))                 
 print(sim["exposures"].source.value_counts())
 print(sim["reach_by_hour"].iloc[[0, 8, 19, 48, 215]])
+
+from pipeline import evidence
+ev = evidence.build(accounts, sim["posts"], cast, rng)
+
+for name, table in ev.items():
+    print(name, len(table))
+
+print(ev["media_uploads"][["version", "recorded_at", "valid_from", "edited_by"]])
+print(ev["payments"])
+
+from pipeline import checks
+
+posts = ev.pop("posts")
+db = {"residents": res, "follows": follows, "accounts": accounts,
+      **sim, **ev, "posts": posts}
+
+checks.report(checks.run(db))
