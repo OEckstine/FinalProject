@@ -1,12 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=Arimo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap");
 :root {
-  --paper: #edebe6;
-  --paper-2: #e3e0d9;
-  --ink: #1b1b1b;
-  --mute: #5e5a52;
-  --line: #c9c5bc;
+  --paper: #0e0e0e;
+  --paper-2: #1a1a1a;
+  --ink: #f2f2ee;
+  --mute: #9a968e;
+  --line: #2e2e2e;
   --hi: #ebff3b;
+  --machine: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
 }
 
 * {
@@ -28,10 +28,10 @@ p {
   padding: 120px 32px;
 }
 .mono {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--machine);
 }
 .label {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--machine);
   font-size: 12px;
   color: var(--mute);
 }
@@ -64,7 +64,7 @@ p {
   max-width: 620px;
 }
 .narration p {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--machine);
   font-size: 24px;
   line-height: 1.5;
 }
@@ -94,7 +94,7 @@ p {
   align-items: baseline;
 }
 .line .time {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--machine);
   font-size: 12px;
   color: var(--mute);
 }
@@ -122,4 +122,50 @@ p {
   display: block;
   margin-top: 6px;
   font-style: normal;
+}
+
+/* the feed chapter */
+.feed {
+  margin-top: 56px;
+}
+.feed-head {
+  margin: 48px 0 12px;
+  color: var(--ink);
+}
+.feed-more {
+  margin: 8px 0 0;
+}
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 32px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.post-text {
+  font-size: 19px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.post-aside {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.joined {
+  color: var(--mute);
+}
+.reply {
+  margin-left: 40px;
+}
+
+@media (max-width: 700px) {
+  .post {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .reply {
+    margin-left: 16px;
+  }
 }
