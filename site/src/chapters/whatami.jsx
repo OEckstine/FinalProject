@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Chapter from "../components/chaptershapter";
+import Chapter from "../components/chapters";
 import Narration from "../components/narration";
 import useData from "../useData";
 

@@ -394,3 +394,96 @@ p {
     gap: 4px;
   }
 }
+
+/* intro */
+.intro-lead {
+  font-size: 34px;
+  line-height: 1.3;
+  margin-top: 24px;
+  max-width: 640px;
+}
+.intro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 56px;
+  max-width: 520px;
+}
+.intro-form label,
+.intro-form legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 19px;
+}
+.intro-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.intro-form input[type="number"] {
+  font: inherit;
+  font-size: 20px;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  width: 120px;
+}
+.intro-form input[type="range"] {
+  width: 100%;
+  accent-color: var(--hi);
+}
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+}
+.intro-yesno {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.intro-yesno button,
+.intro-begin {
+  all: unset;
+  cursor: pointer;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  font-size: 17px;
+}
+.intro-yesno button.picked {
+  background: var(--ink);
+  color: var(--paper);
+}
+.intro-yesno button:focus-visible,
+.intro-begin:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 4px;
+}
+.intro-begin {
+  align-self: flex-start;
+}
+.intro-error {
+  color: var(--hi);
+  font-size: 15px;
+}
+
+/* reveal */
+.reveal-score {
+  font-size: 160px;
+  line-height: 1;
+  margin-top: 32px;
+}
+.reveal-verdict {
+  font-size: 26px;
+  line-height: 1.45;
+  margin: 48px 0;
+  max-width: 640px;
+}
+.reveal-why {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-bottom: 48px;
+  max-width: 640px;
+}
