@@ -169,3 +169,228 @@ p {
     margin-left: 16px;
   }
 }
+
+/* gone chapter */
+
+.gone-event {
+  font-size: 28px;
+  line-height: 1.35;
+  margin: 56px 0 8px;
+  max-width: 700px;
+}
+
+.choice {
+  margin-top: 72px;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  max-width: 640px;
+}
+.choice-q {
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+.choice-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 16px 0;
+  font-size: 20px;
+  border-bottom: 1px solid var(--line);
+  font-family: "Newsreader", Georgia, serif;
+}
+.choice-btn:hover:not(:disabled) {
+  padding-left: 8px;
+}
+.choice-btn:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 4px;
+}
+.choice-btn:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.choice-btn.picked {
+  opacity: 1;
+  padding-left: 8px;
+  border-bottom-color: var(--ink);
+}
+.colleague {
+  margin-top: 96px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--mute);
+  max-width: 520px;
+}
+.colleague .label {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+}
+
+/* chapter 6 styling */
+.madeof-line {
+  font-size: 28px;
+  margin-top: 40px;
+  min-height: 42px;
+}
+.cards {
+  margin-top: 48px;
+  border-top: 1px solid var(--ink);
+}
+.card {
+  border-bottom: 1px solid var(--line);
+}
+.card-head {
+  all: unset;
+  cursor: pointer;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 18px 0;
+  font-size: 20px;
+  font-family: "Newsreader", Georgia, serif;
+}
+.card-head:focus-visible {
+  outline: 2px solid var(--hi);
+  outline-offset: 4px;
+}
+.card.seen .card-head > span:first-child {
+  color: var(--mute);
+}
+.card.open .card-head > span:first-child {
+  color: var(--ink);
+}
+.card-body {
+  padding: 0 0 28px;
+}
+.card-aside {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.record-table-wrap {
+  overflow-x: auto;
+}
+.record-table {
+  border-collapse: collapse;
+  font-family: var(--machine, monospace);
+  font-size: 12px;
+  width: 100%;
+}
+.record-table th {
+  text-align: left;
+  color: var(--mute);
+  font-weight: 400;
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.record-table td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.compare-col {
+  border-top: 1px solid var(--ink);
+  padding-top: 12px;
+}
+.compare-date {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+/* chapter 7 the truth portion */
+.truth {
+  margin-top: 72px;
+  border-top: 1px solid var(--ink);
+}
+.truth-key {
+  padding: 12px 0;
+}
+.truth-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 120px;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.truth-event {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.truth-row.secret .truth-event {
+  color: var(--mute);
+  font-style: italic;
+}
+.truth-heading {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.targets {
+  margin-top: 96px;
+  max-width: 760px;
+}
+.targets-how {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.targets-rule {
+  display: block;
+  margin: 24px 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-family: var(--machine, monospace);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+.targets-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+}
+.targets-stat {
+  font-size: 40px;
+  margin-top: 16px;
+}
+
+.yours {
+  margin-top: 96px;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  max-width: 640px;
+}
+.yours-answer {
+  font-size: 34px;
+  margin: 16px 0 24px;
+}
+.yours-link {
+  color: var(--ink);
+}
+
+.last {
+  margin-top: 120px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 700px) {
+  .truth-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
