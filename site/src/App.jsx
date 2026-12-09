@@ -1,4 +1,3 @@
-//will wrap every chapter and fades scroll
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Intro from "./pages/intro";
 import Story from "./pages/story";

@@ -1,9 +1,12 @@
+//will wrap every chapter and fades scroll
+
 import { useEffect, useRef, useState } from "react";
 
 export default function Chapter({ label, children }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
+  //tells once the browser is 20 percent visible
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
