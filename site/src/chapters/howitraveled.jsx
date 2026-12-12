@@ -1,7 +1,10 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import useData from "../useData";
 import useScrollProgress from "../scrollprogress";
-import CityGrid from "../components/citygrid";
+import { hasWebGL } from "../lib/webgl";
+
+// three.js is large, so it only loads when this chapter is needed
+const City3D = lazy(() => import("../components/City3D"));
 
 function stage(hour) {
   if (hour < 7)
@@ -25,12 +28,10 @@ export default function HowITraveled() {
   const spread = useData("spread.json");
   const reach = useData("reach_by_hour.json");
 
-  // squared so the busy first two days get more of the scroll
   const hour = Math.round(215 * progress * progress);
   const row = reach?.[hour];
   const total = spread?.households.length ?? 1;
   const { label, line } = stage(hour);
-
   const clock = spread
     ? new Date(new Date(spread.t0).getTime() + hour * 3600000).toLocaleString(
         "en-US",
@@ -47,7 +48,6 @@ export default function HowITraveled() {
           <p className="label" style={{ marginTop: 16 }}>
             {label}
           </p>
-
           {row && (
             <div className="counter">
               <p className="mono counter-big">
@@ -62,10 +62,20 @@ export default function HowITraveled() {
               </p>
             </div>
           )}
+          <p className="label legend">
+            <span className="key key-target" /> first 300 &nbsp;{" "}
+            <span className="key key-reached" /> saw it &nbsp;{" "}
+            <span className="key key-shared" /> shared it
+          </p>
         </div>
-
         <div className="traveled-map">
-          <CityGrid spread={spread} hour={hour} />
+          {hasWebGL() ? (
+            <Suspense fallback={<p className="label">loading the city…</p>}>
+              <City3D spread={spread} hour={hour} />
+            </Suspense>
+          ) : (
+            <p className="label">This part needs WebGL to show the city.</p>
+          )}
         </div>
       </div>
     </section>

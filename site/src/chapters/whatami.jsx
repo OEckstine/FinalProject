@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Chapter from "../components/chapters";
 import Narration from "../components/narration";
+import PixelCopies from "../components/PixelCopies";
 import useData from "../useData";
 
 function loadAnswer() {
@@ -10,7 +11,6 @@ function loadAnswer() {
     return null;
   }
 }
-
 function when(iso) {
   return new Date(iso).toLocaleString("en-US", {
     month: "short",
@@ -37,7 +37,6 @@ export default function WhatIAm() {
         />
       </div>
 
-      {/* the real timeline of the story/truth */}
       {timeline && (
         <div className="truth">
           <p className="label truth-key">
@@ -58,7 +57,6 @@ export default function WhatIAm() {
         </div>
       )}
 
-      {/* how the first 300 were chosen */}
       {targeting && (
         <div className="targets">
           <p className="truth-heading">How the first 300 were chosen</p>
@@ -83,7 +81,6 @@ export default function WhatIAm() {
         </div>
       )}
 
-      {/* the visitors first answer */}
       <div className="yours">
         <p className="label">
           On day 9, you were asked if you believed the video. You said:
@@ -94,7 +91,6 @@ export default function WhatIAm() {
         </Link>
       </div>
 
-      {/* the deepfakes last word */}
       <div className="last">
         <Narration
           lines={[
@@ -102,6 +98,12 @@ export default function WhatIAm() {
             "I still think I helped.",
           ]}
         />
+        <div style={{ marginTop: 64 }}>
+          <PixelCopies />
+          <p className="label" style={{ marginTop: 12 }}>
+            copies of me don't expire
+          </p>
+        </div>
       </div>
     </Chapter>
   );

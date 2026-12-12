@@ -1,0 +1,162 @@
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { frameValues, hash, FRAME_COLS, FRAME_ROWS } from "../lib/pixels";
+
+/* one block per household as a grey architectural model of the city. the blocks light up as the video reaches them. the video itself floats over the city,
+  moving to wherever it's spreading that hour.
+  Props: spread (spread.json), hour (0 to 215, from scroll)
+*/
+
+const UNREACHED = new THREE.Color("#222222");
+const REACHED = new THREE.Color("#8F8B84");
+const SHARED = new THREE.Color("#F2F2EE");
+const TARGET = new THREE.Color("#EBFF3B");
+
+function Households({ spread, hour }) {
+  const ref = useRef();
+  const [gridW, gridH] = spread.grid;
+  const homes = spread.households;
+
+  const geometry = useMemo(
+    () => new THREE.BoxGeometry(0.86, 1, 0.86).translate(0, 0.5, 0),
+    [],
+  );
+
+  // place every block once
+  useLayoutEffect(() => {
+    const m = new THREE.Matrix4();
+    homes.forEach(([x, y], i) => {
+      const h = 0.4 + Math.pow(hash(x, y, 5), 2) * 2.6;
+      m.makeScale(1, h, 1);
+      m.setPosition(x - gridW / 2, 0, y - gridH / 2);
+      ref.current.setMatrixAt(i, m);
+      ref.current.setColorAt(i, UNREACHED);
+    });
+    ref.current.instanceMatrix.needsUpdate = true;
+    ref.current.instanceColor.needsUpdate = true;
+  }, [homes, gridW, gridH]);
+
+  // recolor when the hour changes
+  useEffect(() => {
+    homes.forEach(([, , , firstSeen, , sharedHour, targeted], i) => {
+      let color = UNREACHED;
+      if (firstSeen >= 0 && firstSeen <= hour) {
+        color =
+          targeted && hour < 8
+            ? TARGET
+            : sharedHour >= 0 && sharedHour <= hour
+              ? SHARED
+              : REACHED;
+      }
+      ref.current.setColorAt(i, color);
+    });
+    ref.current.instanceColor.needsUpdate = true;
+  }, [homes, hour]);
+
+  return (
+    <instancedMesh ref={ref} args={[geometry, undefined, homes.length]}>
+      <meshLambertMaterial />
+    </instancedMesh>
+  );
+}
+
+// the video as a floating pixel image gliding to where it's spreading
+function VideoSlab({ spread, hour }) {
+  const ref = useRef();
+  const { camera } = useThree();
+  const [gridW, gridH] = spread.grid;
+
+  const texture = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = FRAME_COLS;
+    c.height = FRAME_ROWS;
+    const ctx = c.getContext("2d");
+    frameValues().values.forEach((v, i) => {
+      const g = Math.round(v * 255);
+      ctx.fillStyle = `rgb(${g},${g},${g})`;
+      ctx.fillRect(i % FRAME_COLS, Math.floor(i / FRAME_COLS), 1, 1);
+    });
+    const t = new THREE.CanvasTexture(c);
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+
+  // where the video is this hour the middle of everyone who just saw it
+  const target = useMemo(() => {
+    let sx = 0,
+      sy = 0,
+      n = 0;
+    for (const [x, y, , firstSeen] of spread.households) {
+      if (firstSeen >= 0 && firstSeen <= hour && firstSeen >= hour - 3) {
+        sx += x;
+        sy += y;
+        n++;
+      }
+    }
+    return n
+      ? new THREE.Vector3(sx / n - gridW / 2, 14, sy / n - gridH / 2)
+      : null;
+  }, [spread, hour, gridW, gridH]);
+
+  useFrame(() => {
+    if (!ref.current) return;
+    if (target) ref.current.position.lerp(target, 0.06);
+    ref.current.quaternion.copy(camera.quaternion); // always faces you
+    ref.current.material.opacity +=
+      ((target ? 1 : 0.25) - ref.current.material.opacity) * 0.05;
+  });
+
+  return (
+    <mesh ref={ref} position={[0, 14, 0]}>
+      <planeGeometry args={[18, 12]} />
+      <meshBasicMaterial
+        map={texture}
+        transparent
+        opacity={1}
+        side={THREE.DoubleSide}
+      />
+    </mesh>
+  );
+}
+
+// the slow turn of the camera as time passes so the city never feels still
+function CameraRig({ hour }) {
+  const { camera, size } = useThree();
+  useFrame(() => {
+    const angle = Math.PI / 4 + hour * 0.004;
+    camera.position.lerp(
+      new THREE.Vector3(Math.sin(angle) * 120, 110, Math.cos(angle) * 120),
+      0.05,
+    );
+    camera.zoom += (size.width / 105 - camera.zoom) * 0.08;
+    camera.updateProjectionMatrix();
+    camera.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+export default function City3D({ spread, hour }) {
+  if (!spread) return null;
+  return (
+    <div
+      className="city3d"
+      role="img"
+      aria-label={`3D model of New York. Households light up as the video reaches them. Hour ${hour}.`}
+    >
+      <Canvas
+        orthographic
+        dpr={[1, 2]}
+        camera={{ position: [85, 110, 85], zoom: 6, near: -1000, far: 1000 }}
+      >
+        <ambientLight intensity={1.4} />
+        <directionalLight position={[-40, 80, 30]} intensity={1.6} />
+        <Households spread={spread} hour={hour} />
+        <VideoSlab spread={spread} hour={hour} />
+        <CameraRig hour={hour} />
+      </Canvas>
+    </div>
+  );
+}

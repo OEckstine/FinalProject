@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Chapter from "../components/chapters";
 import Narration from "../components/narration";
+import PixelFrame from "../components/PixelFrame";
 
-// the video line by line script and the redacted lines show a reaction instead of words.
 const TRANSCRIPT = [
   { time: "00:03", text: '"So you know how this works."' },
   { time: "00:11", text: '"Nobody in that office is going to say anything."' },
@@ -34,7 +34,7 @@ const TRANSCRIPT = [
 ];
 
 export default function WhatIShow() {
-  const [opened, setOpened] = useState([]); // which redacted lines were tapped
+  const [opened, setOpened] = useState([]);
 
   function open(time) {
     if (!opened.includes(time)) setOpened([...opened, time]);
@@ -51,34 +51,38 @@ export default function WhatIShow() {
         />
       </div>
 
-      <div className="transcript">
-        {TRANSCRIPT.map((line) => (
-          <div className="line" key={line.time}>
-            <span className="time">{line.time}</span>
-
-            {!line.redacted && <span className="words">{line.text}</span>}
-
-            {line.redacted && !opened.includes(line.time) && (
-              <button
-                className="redacted"
-                onClick={() => open(line.time)}
-                aria-label={`Redacted line at ${line.time}. Show a reaction.`}
-              />
-            )}
-
-            {line.redacted && opened.includes(line.time) && (
-              <p className="words reaction">
-                {line.reaction}
-                <small className="label">{line.who}</small>
-              </p>
-            )}
-          </div>
-        ))}
+      <div className="split split-top">
+        <div className="transcript split-text">
+          {TRANSCRIPT.map((line) => (
+            <div className="line" key={line.time}>
+              <span className="time">{line.time}</span>
+              {!line.redacted && <span className="words">{line.text}</span>}
+              {line.redacted && !opened.includes(line.time) && (
+                <button
+                  className="redacted"
+                  onClick={() => open(line.time)}
+                  aria-label={`Redacted line at ${line.time}. Show a reaction.`}
+                />
+              )}
+              {line.redacted && opened.includes(line.time) && (
+                <p className="words reaction">
+                  {line.reaction}
+                  <small className="label">{line.who}</small>
+                </p>
+              )}
+            </div>
+          ))}
+          <p className="label" style={{ marginTop: 24 }}>
+            tap a blacked-out line
+          </p>
+        </div>
+        <div className="split-visual sticky-visual">
+          <PixelFrame
+            flash={opened.length}
+            caption={`frame ${opened.length ? opened[opened.length - 1] : "00:00"}`}
+          />
+        </div>
       </div>
-
-      <p className="label" style={{ marginTop: 24 }}>
-        tap a blacked-out line
-      </p>
     </Chapter>
   );
 }
