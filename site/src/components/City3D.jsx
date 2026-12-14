@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { frameValues, hash, FRAME_COLS, FRAME_ROWS } from "../lib/pixels";
@@ -64,7 +64,7 @@ function Households({ spread, hour }) {
 // the video as a floating pixel image gliding to where it's spreading
 function VideoSlab({ spread, hour }) {
   const ref = useRef();
-  const { camera } = useThree();
+  const { camera, invalidate } = useThree();
   const [gridW, gridH] = spread.grid;
 
   const texture = useMemo(() => {
@@ -104,9 +104,10 @@ function VideoSlab({ spread, hour }) {
   useFrame(() => {
     if (!ref.current) return;
     if (target) ref.current.position.lerp(target, 0.06);
-    ref.current.quaternion.copy(camera.quaternion); // always faces you
+    ref.current.quaternion.copy(camera.quaternion);
     ref.current.material.opacity +=
       ((target ? 1 : 0.25) - ref.current.material.opacity) * 0.05;
+    if (target && ref.current.position.distanceTo(target) > 0.05) invalidate();
   });
 
   return (
@@ -124,22 +125,36 @@ function VideoSlab({ spread, hour }) {
 
 // the slow turn of the camera as time passes so the city never feels still
 function CameraRig({ hour }) {
-  const { camera, size } = useThree();
+  const { camera, size, invalidate } = useThree();
+  const goal = useMemo(() => new THREE.Vector3(), []);
+
+  // when the hour changes ask for a redraw
+  useEffect(() => {
+    invalidate();
+  }, [hour, invalidate]);
+
   useFrame(() => {
     const angle = Math.PI / 4 + hour * 0.004;
-    camera.position.lerp(
-      new THREE.Vector3(Math.sin(angle) * 120, 110, Math.cos(angle) * 120),
-      0.05,
-    );
-    camera.zoom += (size.width / 105 - camera.zoom) * 0.08;
+    goal.set(Math.sin(angle) * 120, 110, Math.cos(angle) * 120);
+    camera.position.lerp(goal, 0.08);
+    const zoom = size.width / 105;
+    camera.zoom += (zoom - camera.zoom) * 0.1;
     camera.updateProjectionMatrix();
     camera.lookAt(0, 0, 0);
+    // keep drawing only until the camera settles
+    if (
+      camera.position.distanceTo(goal) > 0.05 ||
+      Math.abs(camera.zoom - zoom) > 0.01
+    )
+      invalidate();
   });
   return null;
 }
 
 export default function City3D({ spread, hour }) {
+  const [attempt, setAttempt] = useState(0);
   if (!spread) return null;
+
   return (
     <div
       className="city3d"
@@ -147,10 +162,21 @@ export default function City3D({ spread, hour }) {
       aria-label={`3D model of New York. Households light up as the video reaches them. Hour ${hour}.`}
     >
       <Canvas
+        key={attempt}
+        frameloop="demand"
         orthographic
         dpr={[1, 1.5]}
         gl={{ antialias: false, powerPreference: "high-performance" }}
         camera={{ position: [85, 110, 85], zoom: 6, near: -1000, far: 1000 }}
+        style={{ background: "#0E0E0E" }}
+        onCreated={({ gl }) => {
+          gl.setClearColor("#0E0E0E");
+          // if the graphics crash, rebuild the canvas instead of showing a broken box
+          gl.domElement.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+            setTimeout(() => setAttempt((a) => a + 1), 300);
+          });
+        }}
       >
         <ambientLight intensity={1.4} />
         <directionalLight position={[-40, 80, 30]} intensity={1.6} />
