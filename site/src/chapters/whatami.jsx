@@ -108,9 +108,10 @@ export default function WhatIAm() {
         />
         <div style={{ marginTop: 64 }}>
           <PixelCopies />
-          <p className="label" style={{ marginTop: 12 }}>
-            copies of me don't expire
-          </p>
+          <div className="the-end">
+            <p className="mono the-end-line">Copies of me don't expire.</p>
+            <p className="label">the end</p>
+          </div>
         </div>
       </div>
     </Chapter>
