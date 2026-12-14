@@ -148,7 +148,8 @@ export default function City3D({ spread, hour }) {
     >
       <Canvas
         orthographic
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, powerPreference: "high-performance" }}
         camera={{ position: [85, 110, 85], zoom: 6, near: -1000, far: 1000 }}
       >
         <ambientLight intensity={1.4} />
