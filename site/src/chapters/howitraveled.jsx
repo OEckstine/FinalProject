@@ -43,7 +43,7 @@ export default function HowITraveled() {
     <section ref={ref} className="traveled">
       <div className="traveled-sticky">
         <div className="traveled-text">
-          <p className="label">iii. how I traveled · {clock}</p>
+          <p className="label"> {clock}</p>
           <p className="mono traveled-line">{line}</p>
           <p className="label" style={{ marginTop: 16 }}>
             {label}

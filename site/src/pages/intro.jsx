@@ -30,7 +30,6 @@ export default function Intro() {
 
   return (
     <main className="page intro">
-      <p className="label">case 1103 · new york, 2041</p>
       <p className="intro-lead">
         A video ended a campaign. Nobody could prove it was real.
       </p>

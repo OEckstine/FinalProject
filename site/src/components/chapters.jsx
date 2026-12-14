@@ -21,7 +21,6 @@ export default function Chapter({ label, children }) {
   return (
     <section ref={ref} className="chapter">
       <div className={`chapter-inner reveal ${visible ? "in" : ""}`}>
-        <p className="label">{label}</p>
         {children}
       </div>
     </section>
