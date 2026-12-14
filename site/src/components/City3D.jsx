@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { frameValues, hash, FRAME_COLS, FRAME_ROWS } from "../lib/pixels";
@@ -15,6 +22,7 @@ const TARGET = new THREE.Color("#EBFF3B");
 
 function Households({ spread, hour }) {
   const ref = useRef();
+  const { invalidate } = useThree();
   const [gridW, gridH] = spread.grid;
   const homes = spread.households;
 
@@ -22,6 +30,9 @@ function Households({ spread, hour }) {
     () => new THREE.BoxGeometry(0.86, 1, 0.86).translate(0, 0.5, 0),
     [],
   );
+  // where each homes color is now and where its heading
+  const current = useMemo(() => homes.map(() => UNREACHED.clone()), [homes]);
+  const goal = useMemo(() => homes.map(() => UNREACHED.clone()), [homes]);
 
   // place every block once
   useLayoutEffect(() => {
@@ -37,7 +48,7 @@ function Households({ spread, hour }) {
     ref.current.instanceColor.needsUpdate = true;
   }, [homes, gridW, gridH]);
 
-  // recolor when the hour changes
+  // when the hour changes set new goal colors (no drawing yet)
   useEffect(() => {
     homes.forEach(([, , , firstSeen, , sharedHour, targeted], i) => {
       let color = UNREACHED;
@@ -49,10 +60,31 @@ function Households({ spread, hour }) {
               ? SHARED
               : REACHED;
       }
-      ref.current.setColorAt(i, color);
+      goal[i].copy(color);
     });
-    ref.current.instanceColor.needsUpdate = true;
-  }, [homes, hour]);
+    invalidate();
+  }, [homes, hour, goal, invalidate]);
+
+  // each frame move every color a step toward its goal
+  useFrame(() => {
+    let moving = false;
+    for (let i = 0; i < current.length; i++) {
+      const c = current[i],
+        g = goal[i];
+      if (
+        Math.abs(c.r - g.r) + Math.abs(c.g - g.g) + Math.abs(c.b - g.b) >
+        0.004
+      ) {
+        c.lerp(g, 0.18);
+        ref.current.setColorAt(i, c);
+        moving = true;
+      }
+    }
+    if (moving) {
+      ref.current.instanceColor.needsUpdate = true;
+      invalidate(); // keep drawing until every color has arrived
+    }
+  });
 
   return (
     <instancedMesh ref={ref} args={[geometry, undefined, homes.length]}>
@@ -151,7 +183,7 @@ function CameraRig({ hour }) {
   return null;
 }
 
-export default function City3D({ spread, hour }) {
+function City3D({ spread, hour }) {
   const [attempt, setAttempt] = useState(0);
   if (!spread) return null;
 
@@ -187,3 +219,4 @@ export default function City3D({ spread, hour }) {
     </div>
   );
 }
+export default memo(City3D);
