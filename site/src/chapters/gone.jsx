@@ -17,6 +17,8 @@ function saveAnswer(answer) {
   try {
     localStorage.setItem("case1103_first_answer", answer);
   } catch {}
+  // tell the rest of the page an answer was given
+  window.dispatchEvent(new CustomEvent("case1103-answer", { detail: answer }));
 }
 
 export default function Gone() {

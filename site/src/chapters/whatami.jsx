@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Chapter from "../components/chapters";
 import Narration from "../components/narration";
 import PixelCopies from "../components/PixelCopies";
@@ -24,7 +24,14 @@ function when(iso) {
 export default function WhatIAm() {
   const timeline = useData("timeline.json");
   const targeting = useData("targeting.json");
-  const answer = loadAnswer();
+  const [answer, setAnswer] = useState(loadAnswer());
+
+  // update as soon as the visitor answers in chapter 5
+  useEffect(() => {
+    const onAnswer = (e) => setAnswer(e.detail);
+    window.addEventListener("case1103-answer", onAnswer);
+    return () => window.removeEventListener("case1103-answer", onAnswer);
+  }, []);
 
   return (
     <Chapter label="vii. what I am">
